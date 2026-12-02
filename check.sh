@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Exit 1 (=> GitHub emails the owner) if any site is down, keyword missing, or SSL < 14 days. Slow = warning only.
-SITES="vistars.ai vistarsagency.com"
+SITES="vistars.ai vistarsagency.com test-down.invalid"
 KEYWORD="vistars"
 fail=0
 for host in $SITES; do
@@ -22,3 +22,4 @@ for host in $SITES; do
   awk "BEGIN{exit !($sec>8)}" && echo "::warning::$host slow: ${sec}s"
 done
 exit $fail
+
